@@ -1,0 +1,63 @@
+<mvc:View controllerName="arraymethods.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <content>
+            <VBox class="sapUiSmallMargin">
+
+                <SearchField
+                    width="300px"
+                    placeholder="Search employee name"
+                    liveChange="onSearch"/>
+
+                <HBox wrap="Wrap" class="sapUiSmallMarginTop sapUiSmallMarginBottom">
+                    <Button text="map()" press="onMap"/>
+                    <Button text="filter()" press="onFilter"/>
+                    <Button text="find()" press="onFind"/>
+                    <Button text="findIndex()" press="onFindIndex"/>
+                    <Button text="reduce()" press="onReduce"/>
+                    <Button text="some()" press="onSome"/>
+                    <Button text="every()" press="onEvery"/>
+                    <Button text="includes()" press="onIncludes"/>
+                    <Button text="push()" press="onPush"/>
+                    <Button text="pop()" press="onPop"/>
+                    <Button text="shift()" press="onShift"/>
+                    <Button text="unshift()" press="onUnshift"/>
+                    <Button text="slice()" press="onSlice"/>
+                    <Button text="splice()" press="onSplice"/>
+                    <Button text="sort()" press="onSort"/>
+                    <Button text="reverse()" press="onReverse"/>
+                    <Button text="forEach()" press="onForEach"/>
+                    <Button text="Reset" type="Reject" press="onReset"/>
+                </HBox>
+
+                <Text
+                    text="{resultModel>/message}"
+                    class="sapUiSmallMarginBottom"/>
+
+                <Table items="{empModel>/employees}">
+                    <columns>
+                        <Column><Text text="ID"/></Column>
+                        <Column><Text text="Name"/></Column>
+                        <Column><Text text="Department"/></Column>
+                        <Column><Text text="Salary"/></Column>
+                        <Column><Text text="Active"/></Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{empModel>id}"/>
+                                <Text text="{empModel>name}"/>
+                                <Text text="{empModel>department}"/>
+                                <Text text="{empModel>salary}"/>
+                                <Text text="{empModel>active}"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
